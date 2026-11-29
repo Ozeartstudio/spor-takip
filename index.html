@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spor Takip">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<title>Spor Takip</title>
+</head>
+<body>
+
+<header>
+  <div class="ust">
+    <h1 id="baslik">Antrenman</h1>
+    <button id="btnAyar" class="ikon" aria-label="Ayarlar ve yedek">⚙︎</button>
+  </div>
+  <div id="gunnav">
+    <button type="button" data-gun="-1" aria-label="Önceki gün">‹</button>
+    <label class="gunetiket"><span id="gunYazi">Bugün</span><input type="date" id="gunTarih" aria-label="Tarih seç"></label>
+    <button type="button" data-gun="1" aria-label="Sonraki gün">›</button>
+  </div>
+</header>
+
+<main>
+  <section id="tab-antrenman" class="tab aktif"><div id="listeAntrenman"></div></section>
+  <section id="tab-vucut" class="tab"><div id="listeVucut"></div></section>
+  <section id="tab-beslenme" class="tab"><div id="listeBeslenme"></div></section>
+</main>
+
+<button id="fab" aria-label="Ekle">+</button>
+
+<nav>
+  <button data-sekme="antrenman" class="aktif"><span class="s">🏋️</span>Antrenman</button>
+  <button data-sekme="vucut"><span class="s">📸</span>Vücut</button>
+  <button data-sekme="beslenme"><span class="s">🍽️</span>Beslenme</button>
+</nav>
+
+<!-- Hareket formu -->
+<dialog id="dlgHareket">
+  <form id="frmHareket">
+    <h2 id="hareketBaslik">Hareket ekle</h2>
+    <label>Hareket adı
+      <input name="ad" list="hareketAdlari" required autocomplete="off" placeholder="ör. Bench press">
+    </label>
+    <datalist id="hareketAdlari"></datalist>
+    <div class="ipucu" id="sonKayit"></div>
+    <div class="uclu">
+      <label>Set<input name="set" type="text" inputmode="numeric" placeholder="4"></label>
+      <label>Tekrar<input name="tekrar" type="text" inputmode="numeric" placeholder="10"></label>
+      <label>Ağırlık (kg)<input name="kg" type="text" inputmode="decimal" placeholder="40"></label>
+    </div>
+    <label>Durum
+      <select name="durum">
+        <option value="plan">Yapacağım</option>
+        <option value="yapildi">Yaptım</option>
+      </select>
+    </label>
+    <label>Not<textarea name="not" rows="2" placeholder="isteğe bağlı"></textarea></label>
+    <div class="butonlar">
+      <button type="button" class="tehlike" data-sil>Sil</button>
+      <span></span>
+      <button type="button" data-kapat>Vazgeç</button>
+      <button type="submit" class="ana">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Fotoğraf formu -->
+<dialog id="dlgFoto">
+  <form id="frmFoto">
+    <h2 id="fotoBaslik">Vücut fotoğrafı ekle</h2>
+    <label class="fotosec">
+      <img id="fotoOnizleme" alt="" hidden>
+      <span id="fotoSecYazi">📷 Fotoğraf çek veya galeriden seç</span>
+      <input name="dosya" type="file" accept="image/*">
+    </label>
+    <div class="ikili">
+      <label>Tarih<input name="tarih" type="date" required></label>
+      <label>Kilo (kg)<input name="kilo" type="text" inputmode="decimal" placeholder="isteğe bağlı"></label>
+    </div>
+    <label>Poz
+      <select name="poz">
+        <option value="">—</option>
+        <option>Ön</option>
+        <option>Yan</option>
+        <option>Arka</option>
+      </select>
+    </label>
+    <label>Not<textarea name="not" rows="2" placeholder="isteğe bağlı"></textarea></label>
+    <div class="butonlar">
+      <span></span>
+      <button type="button" data-kapat>Vazgeç</button>
+      <button type="submit" class="ana">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Fotoğraf görüntüleme -->
+<dialog id="dlgGoruntu">
+  <img id="goruntuResim" alt="">
+  <div id="goruntuBilgi" class="gbilgi"></div>
+  <div class="butonlar">
+    <button type="button" class="tehlike" id="goruntuSil">Sil</button>
+    <span></span>
+    <button type="button" id="goruntuDuzenle">Düzenle</button>
+    <button type="button" class="ana" data-kapat>Kapat</button>
+  </div>
+</dialog>
+
+<!-- Öğün formu -->
+<dialog id="dlgOgun">
+  <form id="frmOgun">
+    <h2 id="ogunBaslik">Öğün ekle</h2>
+    <div class="ikili">
+      <label>Öğün<select name="ogun"></select></label>
+      <label>Saat<input name="saat" type="time"></label>
+    </div>
+    <label>Ne yedim?
+      <textarea name="yemek" rows="3" required placeholder="ör. 3 yumurta, 2 dilim tam buğday ekmek, domates"></textarea>
+    </label>
+    <div class="ikili">
+      <label>Kalori (kcal)<input name="kalori" type="text" inputmode="numeric" placeholder="isteğe bağlı"></label>
+      <label>Protein (g)<input name="protein" type="text" inputmode="decimal" placeholder="isteğe bağlı"></label>
+    </div>
+    <div class="butonlar">
+      <button type="button" class="tehlike" data-sil>Sil</button>
+      <span></span>
+      <button type="button" data-kapat>Vazgeç</button>
+      <button type="submit" class="ana">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Ayarlar / yedek -->
+<dialog id="dlgAyar">
+  <h2>Yedek ve ayarlar</h2>
+  <p class="aciklama">Tüm veriler (fotoğraflar dahil) yalnız bu telefonda saklanır. Tarayıcı verisini silersen veya telefon değiştirirsen kaybolur. Ara sıra yedek al ve dosyayı Drive / iCloud / bilgisayara kaydet.</p>
+  <div id="ayarBilgi" class="aciklama"></div>
+  <button type="button" class="ana genis" id="btnYedekAl">⬇ Yedek al</button>
+  <label class="ikincil genis dosyabtn">⬆ Yedekten geri yükle<input type="file" id="yedekDosya" accept=".json,application/json"></label>
+  <div class="butonlar"><span></span><button type="button" data-kapat>Kapat</button></div>
+</dialog>
+
+<div id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
